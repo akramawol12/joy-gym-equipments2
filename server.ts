@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 
+dotenv.config({ path: ".env.local" });
 dotenv.config();
 
 const app = express();
@@ -50,15 +51,18 @@ app.post("/api/gemini/advisor", async (req, res) => {
       4. Olympic 7ft Barbell with 255 lbs Rubber Plate Set (Gold collar locks): $590
       5. Joy Kinetic Air Bike (Dual belt system, LCD monitor): $699
       6. Heavy-Duty Multi-Angle Flat/Incline/Decline Bench: $249
-      7. Premium Vulcanized Rubber Gym Flooring (Per 100 sq.ft tile pack): $180
+      7. Commercial Functional Cable Crossover Tower: $3,200
+      8. Prestige Carbon Water Rowing Ergometer: $1,250
+      9. Commercial 45-Degree Rotary Leg Press Machine: $1,850
+      10. Premium Vulcanized Rubber Gym Flooring (Per 100 sq.ft tile pack): $180
 
       Respond with a creative layout plan, which equipment of ours fits their budget & goals, layout configuration tips for their space, and a motivational message.
     `;
 
     const ai = getAI();
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
-      contents: queryPrompt,
+      model: "gemini-1.5-flash",
+      contents: [{ role: "user", parts: [{ text: queryPrompt }] }],
       config: {
         responseMimeType: "application/json",
         responseSchema: {

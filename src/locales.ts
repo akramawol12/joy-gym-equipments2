@@ -195,7 +195,7 @@ export const LOCALES = {
     orbitSpecsTitle: "Dynamic Tech Benchmarks",
     orbitCustomizeTitle: "Configuration & Materials",
     orbitKnurlingTitle: "Knurling Deep Texture",
-    orbitMaterialTitle: "Select Premium Finish Finish",
+    orbitMaterialTitle: "Select Premium Finish",
     orbitWeightTitle: "Select Individual Heavy Loading",
     orbitSpecsSuccess: "Configuration Confirmed!",
     orbitSpecsAddedAlert: "Added to Spec Order!",
@@ -466,6 +466,34 @@ export const LOCALIZED_PRODUCTS: Record<string, { am: LocalizedProduct; en: Loca
       ],
       materials: ["Heavy Steel Oxide Frame", "Bright Electrostatic Gold", "Polished Aluminum Sleek"]
     }
+  },
+  "premium-flooring": {
+    am: {
+      id: "premium-flooring",
+      name: "ፕሪሚየም የላስቲክ ጂም ወለል",
+      description: "ከፍተኛ ጥንካሬ ያለው እና ድምጽ የሚቀንስ የላስቲክ ወለል። ለከባድ ክብደቶች እና ለመሳሪያዎች መረጋጋት ተስማሚ።",
+      categoryName: "ወለል",
+      specifications: [
+        "ቁሳቁስ፡ 100% ሪሳይክል የተደረገ ከፍተኛ ጥንካሬ ያለው ላስቲክ",
+        "መጠን፡ 24x24 ኢንች በእያንዳንዱ ንጣፍ (100 ካሬ ጫማ ስብስብ)",
+        "ውፍረት፡ 8 ሚሜ የኢንዱስትሪ ድንጋጤ መከላከያ ደረጃ",
+        "ገጽታ፡ የማያንሸራትት እና በቀላሉ የሚጸዳ"
+      ],
+      materials: ["መደበኛ ኦብሲዲያን ጥቁር", "ሰማያዊ ነቡላ", "የኢንዱስትሪ ግራጫ"]
+    },
+    en: {
+      id: "premium-flooring",
+      name: "Premium Vulcanized Rubber Gym Flooring",
+      description: "High-density vulcanized rubber tile set designed for maximum sound absorption and floor protection. Perfect for heavy deadlifts and equipment stability.",
+      categoryName: "Flooring",
+      specifications: [
+        "Material: 100% Recycled vulcanized high-density rubber",
+        "Dimensions: 24in x 24in per tile (100 sq.ft pack)",
+        "Thickness: 8mm industrial shock-absorption grade",
+        "Surface: Non-slip textured easy-clean finish"
+      ],
+      materials: ["Standard Obsidian Black", "Speckled Blue Nebula", "Industrial Slate Grey"]
+    }
   }
 };
 
@@ -538,6 +566,62 @@ export const HOTSPOT_LOCALIZATION: Record<string, Record<string, { am: { title: 
     "transit": {
       am: { title: "የማንቀሳቀሻ ጎማዎች", desc: "ቤንቹን በክፍሉ ውስጥ ወደፈለጉት ቦታ በቀላሉ ለማንቀሳቀስ የሚረዱ የላስቲክ ጎማዎች።", metric: "ባለሁለት ጎማ ስርዓት" },
       en: { title: "Precision Polyurethanes Wheels", desc: "Mounted heavy-duty roller wheels enable quick roll rearrangement of the gym space.", metric: "Rolling caster set" }
+    }
+  },
+  "olympic-barbell": {
+    "shaft": {
+      am: { title: "የ 190K PSI ብረት ዘንግ", desc: "ከፍተኛ ጥንካሬ ያለው ብረት ለከባድ ክብደቶች እና ለተለዋዋጭ እንቅስቃሴዎች ተስማሚ ነው።", metric: "190,000 PSI ደረጃ" },
+      en: { title: "190K PSI Vault Shaft", desc: "Proprietary alloy core provides immense kinetic spring action while preserving structural integrity.", metric: "190,000 PSI rating" }
+    },
+    "sleeves": {
+      am: { title: "ፀረ-ሰበቃ የናስ ቡሽንግ", desc: "የክብደት ሰሌዳዎች ያለ ምንም ችግር እንዲሽከረከሩ የሚያደርግ የናስ ማሰሪያ።", metric: "ሰበቃ አልባ እጀታዎች" },
+      en: { title: "Anti-Friction Brass Bushings", desc: "Machine-cut bearing inserts enable smooth bumper rotation, fully dampening wrist rotation torque.", metric: "Frictionless sleeves" }
+    },
+    "bumpers": {
+      am: { title: "ድምጽ የሚቀንሱ የላስቲክ ክብደቶች", desc: "ከፍተኛ ጥንካሬ ያላቸው የላስቲክ ክብደቶች ወለሉን ከጉዳት ይከላከላሉ።", metric: "Shore A88 ጥንካሬ" },
+      en: { title: "Acoustic Impact Rubber Bumpers", desc: "High-density vulcanized rubber safeguards standard gym floors and reduces drop noise pollution.", metric: "Shore A88 Hardness" }
+    }
+  },
+  "functional-cable-trainer": {
+    "cables": {
+      am: { title: "የአቪዬሽን ጥራት ድርብ ኬብሎች", desc: "እስከ 2000 ፓውንድ የሚቋቋሙ ገመዶች ለረጅም ጊዜ አገልግሎት የተሰሩ ናቸው።", metric: "2000 ፓውንድ ከፍተኛ ገደብ" },
+      en: { title: "Aviation Dual Cables", desc: "Military-grade dual tension steel cables tested up to 2000 lbs resistance thresholds.", metric: "2000 lbs Max limit" }
+    },
+    "pulleys": {
+      am: { title: "የሚሽከረከሩ ፑሊዎች", desc: "በእጅግ ጥራት የተሰሩ ፊበርግላስ የፑሊ ጎማዎች።", metric: "ፊበርግላስ ለስላሳ ጎማ" },
+      en: { title: "180° Swivel High Pulleys", desc: "Ultra-glide fiber-reinforced pulleys with seamless precision radial movement.", metric: "Fiberglass glide wheel" }
+    },
+    "frame": {
+      am: { title: "የጠንካራ ብረት ግንብ", desc: "ከባድ የካርቦን ብረት ማዕቀፎች የዳበረ ጥንካሬ ይሰጣሉ።", metric: "ባለ ሁለት ዱቄት ሽፋን" },
+      en: { title: "Thick-Gauge Steel Tower", desc: "Industrial carbon steel frame structures built securely to eliminate wobbles under heavy weights.", metric: "Double Powder Coat" }
+    }
+  },
+  "water-rower": {
+    "tank": {
+      am: { title: "ስማርት የውሃ መያዣ ታንክ", desc: "በውሃ እገዛ የተፈጥሮ የቀዘፋ ልምምድ የሚሰጥ ስማርት ታንክ።", metric: "የውሃ መቋቋም" },
+      en: { title: "Fluid Hydro resistance Tank", desc: "Triple-bladed polycarbonate active water rotor chamber supplying beautiful water sounds.", metric: "Rotor-Blade Drive" }
+    },
+    "track": {
+      am: { title: "ድርብ የመንሸራተቻ ባቡር", desc: "ፀጥታ የሰፈነበት ከፍተኛ የመቀመጫ እንቅስቃሴን የሚሰጥ ቴክኖሎጂ።", metric: "የማይቋረጥ እንቅስቃሴ" },
+      en: { title: "Quiet Double Track Sled", desc: "Smooth-guided double rail structure supporting up to 350 lbs with no sliding noise.", metric: "Continuous micro-rollers" }
+    },
+    "seat": {
+      am: { title: "መካከለኛ የእርጥበት መቀመጫ", desc: "ለተሻለ ወገብ ምቾት የታሰበ የአልካንታራ መቀመጫ።", metric: "የአልካንታራ መቀመጫ" },
+      en: { title: "Contoured Active Saddle", desc: "Ergonomically engineered padded saddle with clean sweatproof carbon outer trim wrapping.", metric: "Sweat-Resistant Alcantara" }
+    }
+  },
+  "leg-press": {
+    "deck": {
+      am: { title: "ሉዓላዊ ፔዳል ሰሌዳ", desc: "በጣም ሰፊ እና ምቹ የሆነ የብረት መርገጫ ሰሌዳ።", metric: "24\" x 18\" ስፋት" },
+      en: { title: "Oversized Slip-Proof Deck", desc: "Stitch-framed steel diamond plate surface supporting multi-stance foot placements.", metric: "24\" x 18\" Deck Width" }
+    },
+    "sled": {
+      am: { title: "የመስመር ተሸካሚዎች", desc: "በ 45 ዲግሪ ምቹ አንግል ያለ ምንም ግጭት የሚንቀሳቀስ ማሽን።", metric: "45-ዲግሪ አንግል" },
+      en: { title: "Rotary Bearings Sliders", desc: "Linear guide-rod sliding blocks reducing sliding friction under intense plates load.", metric: "45-Degree Angle Frame" }
+    },
+    "horns": {
+      am: { title: "የክብደት ሰሌዳዎች ቀንድ", desc: "ከባድ ክብደቶችን በቀላሉ ለመሸከም የታሰቡ ጠንካራ ፒኖች።", metric: "800 ፓውንድ ከፍተኛ ክብደት" },
+      en: { title: "Weight Loading Horns", desc: "Quad-placed solid stainless plate tubes with dual safety lock spring clips included.", metric: "800 lbs Max Load" }
     }
   }
 };

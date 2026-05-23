@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Product, CartItem } from "./types";
+import { Product, CartItem, AdvisorResponse } from "./types";
 import { JOY_CATALOG } from "./catalog";
 import MovingProduct3D from "./components/MovingProduct3D";
 import ProductOrbit3D from "./components/ProductOrbit3D";
@@ -17,7 +17,8 @@ import {
   MapPin,
   RefreshCw,
   Sliders,
-  BadgePercent
+  BadgePercent,
+  Info
 } from "lucide-react";
 
 export default function App() {
@@ -38,6 +39,18 @@ export default function App() {
   // Checkout states
   const [isCheckoutOpen, setIsCheckoutOpen] = useState<boolean>(false);
   const [receiptCode, setReceiptCode] = useState<string | null>(null);
+
+  // Advisor states
+  const [isAdvisorOpen, setIsAdvisorOpen] = useState<boolean>(false);
+  const [advisorForm, setAdvisorForm] = useState({
+    budget: "",
+    goals: "",
+    space: "",
+    extraInfo: ""
+  });
+  const [advisorLoading, setAdvisorLoading] = useState<boolean>(false);
+  const [advisorResult, setAdvisorResult] = useState<AdvisorResponse | null>(null);
+
   const [checkoutForm, setCheckoutForm] = useState({
     name: "",
     email: "",
@@ -90,7 +103,7 @@ export default function App() {
   // Financial Sum Totals
   const cartSubtotal = cart.reduce((acc, it) => acc + it.product.price * it.quantity, 0);
   const cartEstTax = Math.round(cartSubtotal * 0.08); // 8% tax
-  const cartShipping = cartSubtotal > 1000 ? 0 : 150; // free delivery limit
+  const cartShipping = cart.length === 0 ? 0 : (cartSubtotal > 1000 ? 0 : 150); // free delivery limit
   const cartTotalValue = cartSubtotal + cartEstTax + cartShipping;
 
   // Filter Catalog
@@ -111,6 +124,27 @@ export default function App() {
     setReceiptCode(null);
     setIsCheckoutOpen(false);
     setIsCartOpen(false);
+  };
+
+  const handleAdvisorSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAdvisorLoading(true);
+    setAdvisorResult(null);
+    try {
+      const response = await fetch("/api/gemini/advisor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(advisorForm)
+      });
+      const data = await response.json();
+      if (data.error) throw new Error(data.error);
+      setAdvisorResult(data);
+    } catch (err) {
+      console.error("Advisor error:", err);
+      alert("Failed to get advice. Please check your API key.");
+    } finally {
+      setAdvisorLoading(false);
+    }
   };
 
   return (
@@ -223,7 +257,7 @@ export default function App() {
           <div className="flex items-center justify-center gap-4 pt-6">
             <button
               id="hero_action_planner"
-              onClick={() => document.getElementById("premium_catalog")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => setIsAdvisorOpen(true)}
               className="py-4 px-8 bg-[#dcfc2d] text-black font-black italic uppercase tracking-tight hover:scale-105 active:scale-95 transition-transform shadow-[0_4px_20px_rgba(220,252,45,0.3)] flex items-center gap-2 text-xs cursor-pointer"
             >
               {t.heroBtnExplore} <ChevronRight size={14} className="stroke-[3]" />
@@ -581,6 +615,167 @@ export default function App() {
           onClose={() => setSelectedProductFor3D(null)}
           lang={lang}
         />
+      )}
+
+      {/* AI Advisor Modal */}
+      {isAdvisorOpen && (
+        <div id="advisor_modal" className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fade-in">
+          <div className="bg-[#0a0a0a] border border-white/10 max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl relative flex flex-col font-sans">
+            <div className="p-6 border-b border-white/10 flex items-center justify-between bg-zinc-950">
+              <div className="flex items-center gap-2">
+                <Sparkles className="text-[#dcfc2d]" size={18} />
+                <h3 className="font-display font-black text-white text-lg uppercase tracking-tight italic">
+                  {lang === "am" ? "የጆይ AI አማካሪ" : "JOY AI ADVISOR"}
+                </h3>
+              </div>
+              <button
+                onClick={() => {
+                  setIsAdvisorOpen(false);
+                  setAdvisorResult(null);
+                }}
+                className="p-1 px-3 bg-neutral-900 text-white/60 hover:text-white transition uppercase text-xs font-bold font-mono cursor-pointer"
+              >
+                {t.cartClose}
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6 md:p-8">
+              {!advisorResult ? (
+                <form onSubmit={handleAdvisorSubmit} className="space-y-6 max-w-xl mx-auto">
+                  <div className="text-center space-y-2 mb-8">
+                    <h4 className="text-white font-bold text-xl">{lang === "am" ? "የህልምዎን ጂም ይንደፉ" : "Design Your Dream Gym"}</h4>
+                    <p className="text-white/50 text-sm">{lang === "am" ? "AI አማካሪያችን ለእርስዎ የሚመጥን ምርጥ እቅድ ያዘጋጃል።" : "Our AI advisor will create a tailored equipment and layout plan just for you."}</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <label className="text-[10px] uppercase tracking-widest text-[#dcfc2d] font-bold font-mono">Budget ($)</label>
+                      <input
+                        type="number"
+                        placeholder="e.g. 2500"
+                        value={advisorForm.budget}
+                        onChange={(e) => setAdvisorForm({ ...advisorForm, budget: e.target.value })}
+                        className="w-full bg-black border border-white/10 p-3 text-sm text-white outline-none focus:border-[#dcfc2d] transition-colors"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] uppercase tracking-widest text-[#dcfc2d] font-bold font-mono">Available Space</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. 15x15 Garage"
+                        value={advisorForm.space}
+                        onChange={(e) => setAdvisorForm({ ...advisorForm, space: e.target.value })}
+                        className="w-full bg-black border border-white/10 p-3 text-sm text-white outline-none focus:border-[#dcfc2d] transition-colors"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] uppercase tracking-widest text-[#dcfc2d] font-bold font-mono">Training Goals</label>
+                    <textarea
+                      placeholder="e.g. Bodybuilding, weight loss, yoga..."
+                      value={advisorForm.goals}
+                      onChange={(e) => setAdvisorForm({ ...advisorForm, goals: e.target.value })}
+                      className="w-full bg-black border border-white/10 p-3 text-sm text-white outline-none focus:border-[#dcfc2d] transition-colors h-24 resize-none"
+                      required
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] uppercase tracking-widest text-[#dcfc2d] font-bold font-mono">Special Requests</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Must include a treadmill"
+                      value={advisorForm.extraInfo}
+                      onChange={(e) => setAdvisorForm({ ...advisorForm, extraInfo: e.target.value })}
+                      className="w-full bg-black border border-white/10 p-3 text-sm text-white outline-none focus:border-[#dcfc2d] transition-colors"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={advisorLoading}
+                    className="w-full py-4 bg-[#dcfc2d] text-black font-black uppercase italic tracking-wider hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {advisorLoading ? (
+                      <>
+                        <RefreshCw size={18} className="animate-spin" /> {lang === "am" ? "በማመንጨት ላይ..." : "GENERATING PLAN..."}
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles size={18} /> {lang === "am" ? "የእኔን እቅድ አውጣ" : "GENERATE MY CUSTOM PLAN"}
+                      </>
+                    )}
+                  </button>
+                </form>
+              ) : (
+                <div className="space-y-8 animate-fade-in">
+                  <div className="border-l-4 border-[#dcfc2d] pl-6 py-2">
+                    <h4 className="text-[#dcfc2d] font-mono text-xs uppercase tracking-[0.2em] font-bold mb-1">Your Custom Layout</h4>
+                    <h2 className="text-white font-display font-black text-3xl uppercase italic leading-none">{advisorResult.title}</h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div className="space-y-6">
+                      <div className="bg-white/5 border border-white/10 p-5 space-y-4">
+                        <h5 className="text-white font-bold uppercase text-xs tracking-wider flex items-center gap-2">
+                          <ShoppingCart size={14} className="text-[#dcfc2d]" /> Recommended Equipment
+                        </h5>
+                        <div className="space-y-3">
+                          {advisorResult.recommendedProducts.map((prod, idx) => (
+                            <div key={idx} className="flex justify-between items-start gap-4 border-b border-white/5 pb-3 last:border-0 last:pb-0">
+                              <div>
+                                <span className="text-white text-sm font-bold block">{prod.name}</span>
+                                <span className="text-white/40 text-[11px] leading-tight block mt-1">{prod.reason}</span>
+                              </div>
+                              <span className="text-[#dcfc2d] font-mono text-xs font-bold">${prod.price}</span>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="pt-3 border-t border-white/10 flex justify-between items-center">
+                          <span className="text-white/60 text-[10px] uppercase font-bold tracking-widest">Total Investment</span>
+                          <span className="text-white font-mono text-lg font-black">${advisorResult.totalEstimatedPrice}</span>
+                        </div>
+                      </div>
+
+                      <div className="bg-[#dcfc2d]/10 border border-[#dcfc2d]/30 p-5 space-y-3">
+                        <h5 className="text-[#dcfc2d] font-bold uppercase text-xs tracking-wider flex items-center gap-2">
+                          <Info size={14} /> Professional Advice
+                        </h5>
+                        <p className="text-white/80 text-xs leading-relaxed italic font-light">{advisorResult.professionalAdvice}</p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-6">
+                      <div className="bg-black border border-white/10 p-5 space-y-4">
+                        <h5 className="text-white font-bold uppercase text-xs tracking-wider flex items-center gap-2">
+                          <MapPin size={14} className="text-[#dcfc2d]" /> Layout Strategy
+                        </h5>
+                        <p className="text-white/70 text-xs leading-relaxed font-light whitespace-pre-wrap">{advisorResult.layoutStrategy}</p>
+                      </div>
+
+                      <div className="text-center py-6 px-4 bg-zinc-950 border border-dashed border-white/20">
+                        <span className="text-white/30 text-[9px] uppercase tracking-[0.3em] font-bold block mb-4">Motivation</span>
+                        <p className="text-white font-display italic text-xl leading-snug">"{advisorResult.motivationalQuote}"</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-6 border-t border-white/10 flex justify-center">
+                    <button
+                      onClick={() => setAdvisorResult(null)}
+                      className="px-8 py-3 border border-white/20 text-white/60 hover:text-white hover:bg-white/5 transition uppercase text-xs font-bold tracking-widest cursor-pointer"
+                    >
+                      Start Over
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Bottom Feature Bar from Design Theme */}
