@@ -18,7 +18,7 @@ export const JOY_CATALOG: Product[] = [
     imageUrl: "/src/assets/images/equipment_dumbbell_1779487291733.png",
     customizationOptions: {
       materials: ["Polished Chrome", "Classic Gold Electroplate", "Satin Black Nickel"],
-      colors: ["#CFB53B", "#C0C0C0", "#212121"],
+      colors: ["#C0C0C0", "#CFB53B", "#212121"],
       weightSteps: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
     }
   },
@@ -168,6 +168,25 @@ export const JOY_CATALOG: Product[] = [
     customizationOptions: {
       materials: ["Heavy Steel Oxide Frame", "Bright Electrostatic Gold", "Polished Aluminum Sleek"],
       colors: ["#374151", "#fbbf24", "#e5e7eb"]
+    }
+  },
+  {
+    id: "premium-flooring",
+    name: "Premium Vulcanized Rubber Gym Flooring",
+    price: 180,
+    description: "High-density vulcanized rubber tile set designed for maximum sound absorption and floor protection. Perfect for heavy deadlifts and equipment stability.",
+    category: "Flooring",
+    rating: 4.9,
+    specifications: [
+      "Material: 100% Recycled vulcanized high-density rubber",
+      "Dimensions: 24in x 24in per tile (100 sq.ft pack)",
+      "Thickness: 8mm industrial shock-absorption grade",
+      "Surface: Non-slip textured easy-clean finish"
+    ],
+    imageUrl: "/src/assets/images/joy_gym_hero_1779487240799.png", // fallback image
+    customizationOptions: {
+      materials: ["Standard Obsidian Black", "Speckled Blue Nebula", "Industrial Slate Grey"],
+      colors: ["#171717", "#1e3a8a", "#4b5563"]
     }
   }
 ];
